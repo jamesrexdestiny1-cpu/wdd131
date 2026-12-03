@@ -1,0 +1,1103 @@
+
+/* =========================================================
+   DISCOVER NIGERIA
+   Main Website Stylesheet
+   WDD131 - W06 Project
+   ========================================================= */
+
+
+/* =========================================================
+   1. GOOGLE FONTS
+   Poppins is used for headings and Open Sans for body text.
+   ========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap');
+
+
+/* =========================================================
+   2. CSS VARIABLES
+   Centralized colors, fonts, spacing and layout values.
+   ========================================================= */
+
+:root {
+    --primary-color: #14532D;
+    --background-color: #F8F6EF;
+    --accent-color: #A85D18;
+    --text-color: #243024;
+    --white-color: #FFFFFF;
+
+    --light-green: #E8F0E8;
+    --light-gold: #F5E9D9;
+    --border-color: #D9D7CE;
+    --muted-text: #596459;
+
+    --heading-font: "Poppins", sans-serif;
+    --body-font: "Open Sans", sans-serif;
+
+    --content-width: 1150px;
+    --small-radius: 6px;
+    --medium-radius: 12px;
+    --large-radius: 20px;
+
+    --section-spacing: 4rem;
+    --box-shadow: 0 4px 15px rgba(36, 48, 36, 0.10);
+}
+
+
+/* =========================================================
+   3. GLOBAL RESET AND BASE STYLES
+   ========================================================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+}
+
+body {
+    min-width: 320px;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    font-family: var(--body-font);
+    font-size: 1rem;
+    line-height: 1.7;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+a {
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+a:hover {
+    color: var(--accent-color);
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+ul,
+ol {
+    padding-left: 1.5rem;
+}
+
+h1,
+h2,
+h3,
+h4 {
+    color: var(--primary-color);
+    font-family: var(--heading-font);
+    line-height: 1.3;
+}
+
+h1 {
+    font-size: clamp(2rem, 5vw, 3.4rem);
+}
+
+h2 {
+    font-size: clamp(1.6rem, 3vw, 2.3rem);
+}
+
+h3 {
+    font-size: 1.3rem;
+}
+
+p {
+    margin-bottom: 1rem;
+}
+
+
+/* =========================================================
+   4. ACCESSIBILITY
+   Skip link, visible keyboard focus and screen-reader text.
+   ========================================================= */
+
+.skip-link {
+    position: absolute;
+    top: -100px;
+    left: 1rem;
+    z-index: 1000;
+    padding: 0.75rem 1rem;
+    background-color: var(--white-color);
+    color: var(--primary-color);
+    font-weight: 700;
+    border: 2px solid var(--accent-color);
+    border-radius: var(--small-radius);
+}
+
+.skip-link:focus {
+    top: 1rem;
+}
+
+:focus-visible {
+    outline: 3px solid var(--accent-color);
+    outline-offset: 4px;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+
+/* =========================================================
+   5. REUSABLE LAYOUT CONTAINERS
+   ========================================================= */
+
+.container {
+    width: min(92%, var(--content-width));
+    margin-inline: auto;
+}
+
+.section {
+    padding-block: var(--section-spacing);
+}
+
+.section-heading {
+    max-width: 750px;
+    margin: 0 auto 2rem;
+    text-align: center;
+}
+
+.section-heading h2 {
+    margin-bottom: 0.75rem;
+}
+
+.section-heading p {
+    color: var(--muted-text);
+}
+
+.section-heading::after {
+    display: block;
+    width: 65px;
+    height: 4px;
+    margin: 1rem auto 0;
+    background-color: var(--accent-color);
+    content: "";
+}
+
+.section-intro {
+    max-width: 800px;
+    margin: 0 auto 2rem;
+    text-align: center;
+}
+
+
+/* =========================================================
+   6. HEADER AND BRANDING
+   ========================================================= */
+
+.site-header {
+    position: relative;
+    z-index: 100;
+    background-color: var(--primary-color);
+    color: var(--white-color);
+    box-shadow: var(--box-shadow);
+}
+
+.header-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    min-height: 100px;
+    padding-block: 1rem;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    color: var(--white-color);
+}
+
+.brand:hover {
+    color: var(--white-color);
+}
+
+.logo {
+    display: grid;
+    width: 58px;
+    height: 58px;
+    flex-shrink: 0;
+    place-items: center;
+    border-radius: 50%;
+    background-color: var(--background-color);
+    color: var(--primary-color);
+    font-family: var(--heading-font);
+    font-size: 1.4rem;
+    font-weight: 800;
+}
+
+.brand-text h1 {
+    color: var(--white-color);
+    font-size: 1.55rem;
+    line-height: 1.25;
+}
+
+.brand-text p {
+    margin: 0;
+    color: #F0EBDD;
+    font-size: 0.82rem;
+}
+
+
+/* Styles for the website name and tagline in the header. */
+.site-name {
+    display: block;
+    color: var(--white-color);
+    font-family: var(--heading-font);
+    font-size: 1.55rem;
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+.site-tagline {
+    display: block;
+    color: #F0EBDD;
+    font-size: 0.82rem;
+}
+
+/* =========================================================
+   7. PRIMARY NAVIGATION
+   ========================================================= */
+
+.primary-navigation ul {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0;
+    list-style: none;
+}
+
+.primary-navigation a {
+    display: block;
+    padding: 0.65rem 0.85rem;
+    border-radius: var(--small-radius);
+    color: var(--white-color);
+    font-family: var(--heading-font);
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.primary-navigation a:hover,
+.primary-navigation a[aria-current="page"] {
+    background-color: var(--background-color);
+    color: var(--primary-color);
+}
+
+.menu-toggle {
+    display: none;
+    padding: 0.55rem 0.8rem;
+    border: 2px solid var(--white-color);
+    border-radius: var(--small-radius);
+    background: transparent;
+    color: var(--white-color);
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   8. PAGE HERO SECTIONS
+   ========================================================= */
+
+.page-hero {
+    display: grid;
+    min-height: 360px;
+    align-items: center;
+    background-color: var(--primary-color);
+    color: var(--white-color);
+    text-align: center;
+}
+
+.page-hero .container {
+    padding-block: 4rem;
+}
+
+.page-hero h1 {
+    margin-bottom: 1rem;
+    color: var(--white-color);
+}
+
+.page-hero p {
+    max-width: 750px;
+    margin: 0 auto 1.5rem;
+    color: #F5F0E5;
+    font-size: 1.1rem;
+}
+
+
+/* =========================================================
+   9. BUTTONS AND CALLS TO ACTION
+   ========================================================= */
+
+.button {
+    display: inline-block;
+    padding: 0.8rem 1.4rem;
+    border: 2px solid var(--accent-color);
+    border-radius: var(--small-radius);
+    background-color: var(--accent-color);
+    color: var(--white-color);
+    font-family: var(--heading-font);
+    font-weight: 700;
+    text-align: center;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.button:hover {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    color: var(--white-color);
+    transform: translateY(-2px);
+}
+
+.button-secondary {
+    background-color: transparent;
+    color: var(--primary-color);
+}
+
+.button-secondary:hover {
+    background-color: var(--primary-color);
+    color: var(--white-color);
+}
+
+
+/* =========================================================
+   10. CONTENT CARDS AND GRID LAYOUTS
+   ========================================================= */
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+}
+
+.content-card {
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    border-radius: var(--medium-radius);
+    background-color: var(--white-color);
+    box-shadow: var(--box-shadow);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.content-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(36, 48, 36, 0.15);
+}
+
+.content-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.card-content {
+    padding: 1.3rem;
+}
+
+.card-content h3 {
+    margin-bottom: 0.65rem;
+}
+
+.card-content p {
+    color: var(--muted-text);
+}
+
+.card-content a {
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   11. IMAGE AND TEXT CONTENT SECTIONS
+   ========================================================= */
+
+.feature-layout {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: 2.5rem;
+}
+
+.feature-layout img {
+    width: 100%;
+    min-height: 280px;
+    max-height: 430px;
+    border-radius: var(--medium-radius);
+    object-fit: cover;
+}
+
+.feature-content h2 {
+    margin-bottom: 1rem;
+}
+
+.feature-content p {
+    color: var(--muted-text);
+}
+
+
+/* =========================================================
+   12. HIGHLIGHT AND INFORMATION BOXES
+   ========================================================= */
+
+.highlight-box {
+    padding: 1.5rem;
+    border-left: 5px solid var(--accent-color);
+    border-radius: var(--small-radius);
+    background-color: var(--light-gold);
+}
+
+.info-box {
+    padding: 1.5rem;
+    border-radius: var(--medium-radius);
+    background-color: var(--light-green);
+}
+
+
+/* =========================================================
+   13. FORM ELEMENTS
+   ========================================================= */
+
+.form-section {
+    max-width: 800px;
+    margin-inline: auto;
+}
+
+.feedback-form {
+    padding: 2rem;
+    border: 1px solid var(--border-color);
+    border-radius: var(--medium-radius);
+    background-color: var(--white-color);
+    box-shadow: var(--box-shadow);
+}
+
+.form-group {
+    margin-bottom: 1.4rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.45rem;
+    color: var(--primary-color);
+    font-weight: 700;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 0.8rem;
+    border: 1px solid #777D73;
+    border-radius: var(--small-radius);
+    background-color: var(--white-color);
+    color: var(--text-color);
+}
+
+.form-group textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--primary-color);
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+}
+
+.required {
+    color: #9B2C20;
+    font-weight: 700;
+}
+
+.form-message {
+    margin-top: 1rem;
+    padding: 1rem;
+    border-radius: var(--small-radius);
+}
+
+.form-message.success {
+    background-color: var(--light-green);
+    color: var(--primary-color);
+}
+
+.form-message.error {
+    background-color: #FCE8E6;
+    color: #8B1E16;
+}
+
+
+/* =========================================================
+   14. FILTER AND SEARCH CONTROLS
+   These styles will support interactive page content.
+   ========================================================= */
+
+.filter-controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-bottom: 2rem;
+}
+
+.filter-controls button {
+    padding: 0.65rem 1rem;
+    border: 1px solid var(--primary-color);
+    border-radius: 30px;
+    background-color: var(--white-color);
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+.filter-controls button:hover,
+.filter-controls button[aria-pressed="true"] {
+    background-color: var(--primary-color);
+    color: var(--white-color);
+}
+
+.search-control {
+    display: block;
+    width: min(100%, 500px);
+    margin: 0 auto 2rem;
+    padding: 0.8rem 1rem;
+    border: 1px solid #777D73;
+    border-radius: var(--small-radius);
+    background-color: var(--white-color);
+}
+
+
+/* =========================================================
+   15. REFERENCES PAGE
+   ========================================================= */
+
+.reference-list {
+    max-width: 900px;
+    margin-inline: auto;
+}
+
+.reference-list li {
+    margin-bottom: 1rem;
+    overflow-wrap: anywhere;
+}
+
+.reference-list a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+
+/* =========================================================
+   16. FOOTER
+   ========================================================= */
+
+.site-footer {
+    margin-top: 3rem;
+    padding: 2.5rem 0 1rem;
+    background-color: var(--primary-color);
+    color: var(--white-color);
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 2rem;
+    padding-bottom: 2rem;
+}
+
+.site-footer h2,
+.site-footer h3 {
+    margin-bottom: 0.8rem;
+    color: var(--white-color);
+}
+
+.site-footer p {
+    color: #F0EBDD;
+}
+
+.site-footer a {
+    color: var(--white-color);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.site-footer a:hover {
+    color: #FFD99B;
+}
+
+.footer-links {
+    padding: 0;
+    list-style: none;
+}
+
+.footer-links li {
+    margin-bottom: 0.5rem;
+}
+
+.footer-bottom {
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+    text-align: center;
+}
+
+.footer-bottom p {
+    margin-bottom: 0.3rem;
+    font-size: 0.9rem;
+}
+
+
+/* =========================================================
+   17. RESPONSIVE DESIGN - TABLETS
+   ========================================================= */
+
+@media screen and (max-width: 900px) {
+
+    .header-content {
+        flex-wrap: wrap;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .primary-navigation {
+        display: none;
+        width: 100%;
+    }
+
+    .primary-navigation.is-open {
+        display: block;
+    }
+
+    .primary-navigation ul {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.25rem;
+        padding-bottom: 1rem;
+    }
+
+    .primary-navigation a {
+        padding: 0.8rem;
+        text-align: center;
+    }
+
+    .card-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .footer-content {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+
+/* =========================================================
+   18. RESPONSIVE DESIGN - MOBILE PHONES
+   ========================================================= */
+
+@media screen and (max-width: 600px) {
+
+    :root {
+        --section-spacing: 2.8rem;
+    }
+
+    .container {
+        width: 90%;
+    }
+
+    .header-content {
+        min-height: 80px;
+        gap: 0.75rem;
+    }
+
+    .logo {
+        width: 48px;
+        height: 48px;
+        font-size: 1.15rem;
+    }
+
+    .brand {
+        gap: 0.6rem;
+    }
+
+    .brand-text h1 {
+        font-size: 1.15rem;
+    }
+
+    .brand-text p {
+        font-size: 0.7rem;
+    }
+
+    .page-hero {
+        min-height: 300px;
+    }
+
+    .page-hero .container {
+        padding-block: 3rem;
+    }
+
+    .page-hero p {
+        font-size: 1rem;
+    }
+
+    .card-grid,
+    .feature-layout,
+    .footer-content {
+        grid-template-columns: 1fr;
+    }
+
+    .content-card img {
+        height: 210px;
+    }
+
+    .feedback-form {
+        padding: 1.2rem;
+    }
+
+    .button {
+        max-width: 100%;
+    }
+}
+
+
+/* =========================================================
+   19. REDUCED MOTION ACCESSIBILITY
+   Respect visitors who prefer reduced animation.
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+
+/* =========================================
+   ADDITIONAL FEEDBACK FORM STYLES
+   ========================================= */
+
+/* Style fieldsets consistently with the rest of the form. */
+.feedback-form fieldset {
+    border: 1px solid var(--border-color);
+    border-radius: var(--medium-radius);
+    padding: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+/* Style fieldset headings. */
+.feedback-form legend {
+    color: var(--primary-color);
+    font-family: var(--heading-font);
+    font-weight: 700;
+    padding: 0 0.5rem;
+}
+
+/* Arrange radio buttons and checkboxes neatly. */
+.rating-options,
+.interest-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 0.8rem;
+    margin-top: 0.75rem;
+}
+
+/* Align selectable controls with their labels. */
+.rating-options label,
+.interest-options label,
+.checkbox-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    cursor: pointer;
+    font-weight: 400;
+}
+
+/* Prevent radio buttons and checkboxes from stretching. */
+.feedback-form input[type="radio"],
+.feedback-form input[type="checkbox"] {
+    width: auto;
+    min-width: 1rem;
+    margin-top: 0.25rem;
+    accent-color: var(--primary-color);
+}
+
+/* Provide helpful instructions beneath form fields. */
+.form-hint {
+    color: var(--muted-text);
+    font-size: 0.85rem;
+    margin-top: 0.4rem;
+}
+
+/* Arrange form action buttons. */
+.form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+/* Secondary button appearance. */
+.button-secondary {
+    background-color: var(--text-color);
+    color: var(--white-color);
+}
+
+/* Improve keyboard focus visibility. */
+.feedback-form input:focus-visible,
+.feedback-form select:focus-visible,
+.feedback-form textarea:focus-visible,
+.feedback-form button:focus-visible {
+    outline: 3px solid var(--accent-color);
+    outline-offset: 3px;
+}
+
+/* Make form action buttons fit smaller screens. */
+@media screen and (max-width: 600px) {
+    .form-actions {
+        flex-direction: column;
+    }
+
+    .form-actions .button {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+
+/* =========================================
+   REFERENCES PAGE TABLE STYLES
+   ========================================= */
+
+/* Allow wide reference tables to scroll on smaller screens. */
+.reference-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 1.5rem;
+}
+
+/* Format the references table. */
+.reference-table-wrapper table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--white-color);
+}
+
+/* Format table headings and cells. */
+.reference-table-wrapper th,
+.reference-table-wrapper td {
+    padding: 1rem;
+    border: 1px solid var(--border-color);
+    text-align: left;
+    vertical-align: top;
+}
+
+/* Distinguish the table heading row. */
+.reference-table-wrapper th {
+    background-color: var(--primary-color);
+    color: var(--white-color);
+    font-family: var(--heading-font);
+}
+
+/* Improve row readability. */
+.reference-table-wrapper tbody tr:nth-child(even) {
+    background-color: var(--light-green);
+}
+
+/* Make links easy to identify. */
+.reference-table-wrapper a,
+.reference-list a {
+    color: var(--primary-color);
+    text-decoration: underline;
+    overflow-wrap: anywhere;
+}
+
+/* Improve keyboard navigation visibility. */
+.reference-table-wrapper a:focus-visible,
+.reference-list a:focus-visible {
+    outline: 3px solid var(--accent-color);
+    outline-offset: 3px;
+}
+
+
+/* =========================================
+   HOMEPAGE HERO LAYOUT FIX
+   Prevent hero buttons and image from touching
+   or overlapping at desktop and mobile sizes.
+   ========================================= */
+
+.page-hero {
+    min-height: 0;
+}
+
+.page-hero .hero-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 2.5rem;
+    padding-block: clamp(2rem, 5vw, 4rem);
+}
+
+.page-hero .hero-text {
+    min-width: 0;
+    text-align: left;
+}
+
+.page-hero .hero-text h1 {
+    margin-bottom: 1rem;
+}
+
+.page-hero .hero-text p {
+    max-width: 750px;
+    margin: 0 0 1.5rem;
+    text-align: left;
+}
+
+/* Keep the two calls to action separated. */
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.85rem;
+    margin-top: 1.5rem;
+}
+
+.hero-actions .button {
+    margin: 0;
+}
+
+/* Keep the image in its own grid area. */
+.page-hero .hero-image {
+    min-width: 0;
+    margin: 0;
+}
+
+.page-hero .hero-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    border-radius: var(--medium-radius);
+}
+
+/* The secondary hero button should remain readable
+   against the dark green hero background. */
+.page-hero .button-secondary {
+    background-color: transparent;
+    color: var(--white-color);
+    border-color: var(--accent-color);
+}
+
+.page-hero .button-secondary:hover {
+    background-color: var(--accent-color);
+    border-color: var(--accent-color);
+    color: var(--white-color);
+}
+
+/* Tablet layout: text and image stack with a clear gap. */
+@media screen and (max-width: 900px) {
+    .page-hero .hero-content {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 2rem;
+    }
+
+    .page-hero .hero-text {
+        text-align: center;
+    }
+
+    .page-hero .hero-text p {
+        margin-inline: auto;
+        text-align: center;
+    }
+
+    .page-hero .hero-image {
+        margin-top: 0.5rem;
+    }
+}
+
+/* Mobile layout: stack buttons and give the image
+   additional separation below them. */
+@media screen and (max-width: 600px) {
+    .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.85rem;
+        margin-top: 1.5rem;
+    }
+
+    .hero-actions .button {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .page-hero .hero-image {
+        margin-top: 0.75rem;
+    }
+}
+
+
+/* Add breathing room before the historical
+   and cultural landmarks section on places.html. */
+.landmarks-heading {
+    margin-top: 2.5rem;
+    margin-bottom: 1.25rem;
+}
+
+/* =========================================
+   MOBILE AND RELATED-SECTION BUTTON SPACING
+   Keep highlight-box links separated and tidy.
+   ========================================= */
+
+.highlight-box > a.button {
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    box-sizing: border-box;
+    margin: 0.75rem 0 0;
+}
+
+/* On small screens, make related links full-width
+   and stack them with a clear gap. */
+@media screen and (max-width: 600px) {
+    .highlight-box > a.button {
+        width: 100%;
+        text-align: center;
+    }
+}

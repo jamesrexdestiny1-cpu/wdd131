@@ -1,0 +1,319 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Basic document information and responsive viewport settings. -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Search engine description and page title. -->
+    <meta name="description" content="Share your thoughts, suggestions, and experiences about Discover Nigeria. Help us celebrate and promote Nigerian culture, food, and destinations.">
+    <meta name="author" content="Discover Nigeria">
+    <title>Visitor Feedback | Discover Nigeria</title>
+
+    <!-- Website favicon. -->
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+
+    <!-- Shared website stylesheet. -->
+    <link rel="stylesheet" href="styles/site.css">
+
+    <!-- Shared JavaScript file, loaded after HTML parsing. -->
+    <script src="scripts/main.js" defer></script>
+</head>
+
+<body>
+    <!-- Accessibility link allows keyboard users to skip navigation. -->
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <!-- Shared website header and navigation. -->
+    <header class="site-header">
+        <div class="container header-content">
+
+            <!-- Website logo and identity. -->
+            <a class="brand" href="index.html" aria-label="Discover Nigeria homepage">
+                <span class="logo" aria-hidden="true">DN</span>
+
+                <span class="brand-text">
+                    <span class="site-name">Discover Nigeria</span>
+                    <span class="site-tagline">Culture, Heritage and Destinations</span>
+                </span>
+            </a>
+
+            <!-- Mobile navigation toggle. -->
+            <button class="menu-toggle" type="button"
+                aria-label="Open navigation menu"
+                aria-expanded="false"
+                aria-controls="primary-navigation"><span aria-hidden="true">&#9776;</span></button>
+
+            <!-- Main website navigation. -->
+            <nav class="primary-navigation" id="primary-navigation"
+                aria-label="Main navigation">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="culture.html">Culture</a></li>
+                    <li><a href="food.html">Food</a></li>
+                    <li><a href="places.html">Places</a></li>
+                    <li><a href="feedback.html" class="active" aria-current="page">Feedback</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main page content. -->
+    <main id="main-content">
+
+        <!-- Page introduction. -->
+        <section class="page-hero">
+            <div class="container">
+                <p class="hero-eyebrow">Your Voice Matters</p>
+                <h1>Share Your Experience</h1>
+                <p>
+                    Your feedback helps us improve Discover Nigeria and
+                    promote the country's rich culture, food, heritage,
+                    and tourist destinations.
+                </p>
+            </div>
+        </section>
+
+        <!-- Feedback form introduction. -->
+        <section class="section">
+            <div class="container">
+                <div class="section-heading">
+                    <h2>We Would Love to Hear From You</h2>
+                    <p class="section-intro">
+                        Tell us what you think about the website, share
+                        your favourite Nigerian experiences, and suggest
+                        what you would like us to feature next.
+                    </p>
+                </div>
+
+                <!-- Feedback form section. -->
+                <div class="form-section">
+                    <form class="feedback-form" id="feedbackForm">
+
+                        <!-- Visitor name. -->
+                        <div class="form-group">
+                            <label for="visitorName">Full Name</label>
+                            <input
+                                type="text"
+                                id="visitorName"
+                                name="visitorName"
+                                placeholder="Enter your full name"
+                                autocomplete="name"
+                                minlength="2"
+                                maxlength="60"
+                                required>
+                        </div>
+
+                        <!-- Visitor email address. -->
+                        <div class="form-group">
+                            <label for="visitorEmail">Email Address</label>
+                            <input
+                                type="email"
+                                id="visitorEmail"
+                                name="visitorEmail"
+                                placeholder="example@email.com"
+                                autocomplete="email"
+                                maxlength="100"
+                                required>
+                        </div>
+
+                        <!-- Visitor experience rating. -->
+                        <fieldset class="form-group">
+                            <legend>How would you rate your experience?</legend>
+
+                            <div class="rating-options">
+                                <label>
+                                    <input type="radio" name="rating" value="Excellent" required>
+                                    Excellent
+                                </label>
+
+                                <label>
+                                    <input type="radio" name="rating" value="Good">
+                                    Good
+                                </label>
+
+                                <label>
+                                    <input type="radio" name="rating" value="Average">
+                                    Average
+                                </label>
+
+                                <label>
+                                    <input type="radio" name="rating" value="Poor">
+                                    Poor
+                                </label>
+                            </div>
+                        </fieldset>
+
+                        <!-- Visitor interests. -->
+                        <fieldset class="form-group">
+                            <legend>Which areas interest you most?</legend>
+                            <p class="form-hint">You may select more than one option.</p>
+
+                            <div class="interest-options">
+                                <label>
+                                    <input type="checkbox" name="interests" value="Nigerian Culture">
+                                    Nigerian Culture
+                                </label>
+
+                                <label>
+                                    <input type="checkbox" name="interests" value="Nigerian Food">
+                                    Nigerian Food
+                                </label>
+
+                                <label>
+                                    <input type="checkbox" name="interests" value="Tourist Destinations">
+                                    Tourist Destinations
+                                </label>
+
+                                <label>
+                                    <input type="checkbox" name="interests" value="History and Heritage">
+                                    History and Heritage
+                                </label>
+
+                                <label>
+                                    <input type="checkbox" name="interests" value="Festivals and Traditions">
+                                    Festivals and Traditions
+                                </label>
+                            </div>
+                        </fieldset>
+
+                        <!-- Destination selection. -->
+                        <div class="form-group">
+                            <label for="favouriteDestination">
+                                Which Nigerian destination interests you most?
+                            </label>
+
+                            <select id="favouriteDestination" name="favouriteDestination" required>
+                                <option value="" selected disabled>Select a destination</option>
+                                <option value="Olumo Rock">Olumo Rock</option>
+                                <option value="Yankari Game Reserve">Yankari Game Reserve</option>
+                                <option value="Obudu Mountain Resort">Obudu Mountain Resort</option>
+                                <option value="Zuma Rock">Zuma Rock</option>
+                                <option value="Idanre Hills">Idanre Hills</option>
+                                <option value="Osun-Osogbo Sacred Grove">Osun-Osogbo Sacred Grove</option>
+                                <option value="Nike Art Gallery">Nike Art Gallery</option>
+                                <option value="National Museum Lagos">National Museum, Lagos</option>
+                                <option value="Other">Another destination</option>
+                            </select>
+                        </div>
+
+                        <!-- Visitor comments and suggestions. -->
+                        <div class="form-group">
+                            <label for="visitorMessage">
+                                Your Comments and Suggestions
+                            </label>
+
+                            <textarea
+                                id="visitorMessage"
+                                name="visitorMessage"
+                                rows="6"
+                                minlength="10"
+                                maxlength="1000"
+                                placeholder="Share your thoughts, experiences, or suggestions..."
+                                required></textarea>
+
+                            <p class="form-hint">
+                                Please provide at least 10 characters.
+                            </p>
+                        </div>
+
+                        <!-- Optional newsletter interest. -->
+                        <div class="form-group">
+                            <label class="checkbox-label" for="newsletterConsent">
+                                <input
+                                    type="checkbox"
+                                    id="newsletterConsent"
+                                    name="newsletterConsent"
+                                    value="Yes">
+                                I would like to receive occasional updates about
+                                Nigerian culture, food, and destinations.
+                            </label>
+                        </div>
+
+                        <!-- Submit and reset controls. -->
+                        <div class="form-actions">
+                            <button class="button" type="submit">
+                                Submit Feedback
+                            </button>
+
+                            <button class="button button-secondary" type="reset">
+                                Clear Form
+                            </button>
+                        </div>
+
+                        <!-- JavaScript will display submission feedback here. -->
+                        <p
+                            class="form-message"
+                            id="formMessage"
+                            role="status"
+                            aria-live="polite">
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Additional visitor encouragement. -->
+        <section class="section">
+            <div class="container">
+                <div class="highlight-box">
+                    <h2>Help Us Celebrate Nigeria</h2>
+                    <p>
+                        Every suggestion helps us share a richer picture
+                        of Nigeria. Your experiences and recommendations
+                        can inspire others to discover the country's
+                        people, traditions, food, and destinations.
+                    </p>
+                    <a class="button" href="index.html">
+                        Return to Homepage
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Shared website footer. -->
+    <footer class="site-footer">
+        <div class="container footer-content">
+
+            <!-- Footer website identity. -->
+            <div>
+                <h2>Discover Nigeria</h2>
+                <p>Culture, Heritage and Destinations</p>
+                <p>
+                    Celebrating Nigeria's people, places, traditions,
+                    and cultural identity.
+                </p>
+            </div>
+
+            <!-- Footer navigation links. -->
+            <div>
+                <h3>Explore</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="culture.html">Culture</a></li>
+                    <li><a href="food.html">Food</a></li>
+                    <li><a href="places.html">Places</a></li>
+                    <li><a href="feedback.html">Feedback</a></li>
+                    <li><a href="references.html">References</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Automatically updated copyright and modification information. -->
+        <div class="footer-bottom">
+            <p>
+                &copy; <span id="currentyear"></span> Discover Nigeria.
+                All rights reserved.
+            </p>
+            <p>
+                Last modified:
+                <span id="lastModified"></span>
+            </p>
+        </div>
+    </footer>
+</body>
+</html>
+
+
